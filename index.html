@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification officielle – Selena</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(circle at 15% 15%, #ffe1e8, transparent 35%),
+    radial-gradient(circle at 85% 85%, #f5d9c8, transparent 35%),
+    linear-gradient(135deg, #fff4ed, #f8dfe3, #fff0e8);
+  color: #493039;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 15px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.decoration {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  animation: float 7s infinite ease-in-out;
+  user-select: none;
+}
+
+.heart { color: #bd5574; font-size: 30px; }
+.crepe { font-size: 36px; }
+
+.d1 { top: 7%; left: 7%; }
+.d2 { top: 16%; right: 8%; animation-delay: 2s; }
+.d3 { bottom: 12%; left: 9%; animation-delay: 1s; }
+.d4 { bottom: 17%; right: 7%; animation-delay: 3s; }
+.d5 { top: 48%; left: 3%; animation-delay: 1.5s; }
+.d6 { top: 55%; right: 3%; animation-delay: 2.5s; }
+.d7 { top: 30%; left: 15%; animation-delay: 3s; }
+.d8 { bottom: 35%; right: 15%; animation-delay: 1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(12deg); }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 251, 247, 0.96);
+  border: 1px solid #e8c6c8;
+  border-radius: 22px;
+  padding: 34px 25px;
+  text-align: center;
+  box-shadow: 0 18px 55px rgba(111, 54, 72, 0.16);
+}
+
+.topline {
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #a36a75;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.2;
+  color: #783c50;
+  margin: 8px 0 10px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #9b6871;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.stamp {
+  display: inline-block;
+  border: 1px solid #c78b91;
+  color: #a45b68;
+  padding: 7px 13px;
+  border-radius: 5px;
+  font: bold 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  transform: rotate(-3deg);
+  margin-bottom: 22px;
+}
+
+.divider {
+  height: 1px;
+  background: #ead4d0;
+  margin: 22px 0;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.message strong { color: #873e55; }
+
+.highlight {
+  background: #fff0ed;
+  border-left: 3px solid #c77b87;
+  padding: 14px 16px;
+  border-radius: 5px;
+  margin: 19px 0;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.details {
+  background: #fbf0eb;
+  border-radius: 12px;
+  padding: 14px;
+  font: 13px/1.9 Arial, sans-serif;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.details strong { color: #783c50; }
+
+.question {
+  font-size: 21px;
+  color: #783c50;
+  margin: 25px 0 15px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-height: 90px;
+  position: relative;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 27px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#yes {
+  color: white;
+  background: #a84e69;
+  box-shadow: 0 5px 15px rgba(168, 78, 105, 0.25);
+}
+
+#yes:hover {
+  background: #873b55;
+  transform: scale(1.06);
+}
+
+#no {
+  background: #e7d8d5;
+  color: #765d5d;
+  position: relative;
+  z-index: 2;
+}
+
+.small {
+  font: 11px/1.6 Arial, sans-serif;
+  color: #a98786;
+  margin-top: 20px;
+}
+
+#success {
+  display: none;
+  margin-top: 22px;
+  padding: 22px 16px;
+  background: #fff0ed;
+  border-radius: 14px;
+  animation: appear 0.5s ease;
+}
+
+#success h2 {
+  color: #873e55;
+  font-size: 25px;
+}
+
+#success p { line-height: 1.7; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.signature {
+  font-style: italic;
+  color: #8d5363;
+  margin-top: 22px;
+  line-height: 1.7;
+}
+
+@media (max-width: 380px) {
+  .card { padding: 27px 18px; }
+  h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration heart d1">♥</div>
+<div class="decoration crepe d2">🥞</div>
+<div class="decoration heart d3">♡</div>
+<div class="decoration crepe d4">🥞</div>
+<div class="decoration heart d5">♥</div>
+<div class="decoration crepe d6">🥞</div>
+<div class="decoration heart d7">♡</div>
+<div class="decoration heart d8">♥</div>
+
+<main class="card">
+
+  <div class="topline">Direction générale des opportunités sentimentales</div>
+
+  <div class="stamp">PROPOSITION OFFICIELLE</div>
+
+  <h1>À l'attention de Selena</h1>
+  <div class="subtitle">Une affaire de la plus haute importance...</div>
+
+  <div class="divider"></div>
+
+  <div class="message">
+    Madame,
+
+    <p>
+      À la suite de nos récents échanges et après examen particulièrement
+      attentif de votre candidature, j'ai le plaisir de vous informer
+      qu'une opportunité exceptionnelle vient de se présenter.
+    </p>
+
+    <p>
+      Il s'agit d'une <strong>invitation à partager une crêpe au Nutella</strong>,
+      en tête-à-tête, vendredi.
+    </p>
+
+    <div class="highlight">
+      On dit que passer du temps avec certaines personnes, c'est comme
+      déguster du caviar : rare, précieux et particulièrement appréciable.
+      N'ayant malheureusement pas de caviar sous la main, je propose
+      de commencer modestement avec du Nutella.
+      L'essentiel étant surtout la compagnie. 😉
+    </div>
+
+    <p>
+      Concernant vos compétences professionnelles dans le domaine
+      des finances publiques, j'ai une demande un peu particulière :
+      je souhaiterais faire l'objet d'une saisie... de votre attention.
+    </p>
+
+    <p>
+      Pour la suite des opérations, vous pouvez me laisser mener la barque.
+      Je prends en charge le rapprochement du bateau, la navigation
+      et la gestion des éventuels imprévus.
+      <strong>Vous pouvez donc embarquer l'esprit tranquille :
+      le capitaine sait où il va.</strong>
+    </p>
+  </div>
+
+  <div class="details">
+    <strong>Objet :</strong> Dégustation stratégique de crêpe au Nutella<br>
+    <strong>Bénéficiaire :</strong> Selena<br>
+    <strong>Date :</strong> Vendredi 18 décembre<br>
+    <strong>Lieu :</strong> À définir ensemble<br>
+    <strong>Tenue :</strong> Libre, sauf obligation de gourmandise
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="question">
+    Alors Selena, accepte-t-on cette proposition ?
+  </div>
+
+  <div class="buttons" id="buttonArea">
+    <button id="yes" onclick="acceptInvitation()">OUI, avec plaisir ♥</button>
+    <button id="no" type="button">NON</button>
+  </div>
+
+  <div id="success">
+    <h2>Excellent choix ! ♥</h2>
+    <p>
+      Votre accord a bien été enregistré.<br>
+      La mission crêpe au Nutella est officiellement validée.
+    </p>
+    <p>
+      Le capitaine se réjouit de vous accueillir à bord.
+      Pour le reste, il s'occupe de tout.
+    </p>
+    <p><strong>À très bientôt, Selena. 🥞</strong></p>
+  </div>
+
+  <div class="small">
+    Toute tentative de refus sera considérée comme un incident technique.<br>
+    La direction décline toute responsabilité en cas de sourire incontrôlé.
+  </div>
+
+  <div class="signature">
+    Le responsable des opérations gourmandes<br>
+    Votre futur capitaine de soirée
+  </div>
+
+</main>
+
+<script>
+const noButton = document.getElementById("no");
+const buttonArea = document.getElementById("buttonArea");
+
+function escapeNo() {
+  const area = buttonArea.getBoundingClientRect();
+  const button = noButton.getBoundingClientRect();
+
+  const maxX = Math.max(0, area.width - button.width);
+  const maxY = Math.max(0, area.height - button.height);
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noButton.style.position = "absolute";
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+}
+
+noButton.addEventListener("mouseenter", escapeNo);
+
+noButton.addEventListener("touchstart", function(event) {
+  event.preventDefault();
+  escapeNo();
+}, { passive: false });
+
+noButton.addEventListener("focus", escapeNo);
+
+noButton.addEventListener("click", function(event) {
+  event.preventDefault();
+  escapeNo();
+});
+
+function acceptInvitation() {
+  document.getElementById("success").style.display = "block";
+  buttonArea.style.display = "none";
+
+  document.getElementById("success").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+</script>
+
+</body>
+</html>
